@@ -1,0 +1,66 @@
+:root {
+  --lab: #dfe7ea;      /* test-hall wall */
+  --ink: #12263a;
+  --steel: #587083;
+  --marker: #ffc81f;   /* crash-test marker */
+  --belt: #c8242f;     /* liquidation */
+  --cushion: #ffffff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--lab); color: var(--ink); font: 400 17px/1.5 Archivo, system-ui, sans-serif; }
+header, main, footer { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-top: 22px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-stretch: 118%; font-size: 22px; color: inherit; text-decoration: none; }
+.brand svg { width: 28px; }
+.q1 { fill: var(--marker); stroke: var(--ink); }
+.q2 { fill: var(--ink); }
+#wallet { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+#wallet input { width: 190px; }
+input, select, button { font: inherit; color: inherit; }
+#wallet input { padding: 8px 10px; border: 1.5px solid var(--steel); border-radius: 4px; background: var(--cushion); }
+button, .buy { padding: 9px 16px; border: 0; border-radius: 4px; background: var(--ink); color: #fff; font-weight: 600; cursor: pointer; text-decoration: none; }
+:focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; }
+
+main { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 56px; padding-top: 48px; padding-bottom: 40px; align-items: start; }
+h1 { margin: 0 0 26px; font-size: clamp(38px, 5.2vw, 66px); line-height: .98; font-weight: 800; font-stretch: 112%; letter-spacing: -.02em; text-wrap: balance; }
+.sentence { font-size: 24px; line-height: 1.9; }
+.sentence input, .sentence select { border: 0; border-bottom: 3px solid var(--marker); background: none; padding: 0 2px; height: 1.5em; line-height: 1.3; font-weight: 700; border-radius: 0; }
+.sentence input[name=margin] { width: 92px; }
+.sentence input[name=leverage] { width: 58px; }
+.money { font-weight: 700; white-space: nowrap; }
+#loaded { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+#loaded button { background: var(--cushion); color: var(--ink); border: 1.5px solid var(--steel); }
+#loaded button[aria-pressed=true] { background: var(--marker); border-color: var(--ink); }
+
+#result { margin-top: 26px; }
+.answer { font-size: 27px; line-height: 1.3; font-weight: 600; margin: 0 0 20px; max-width: 24em; text-wrap: pretty; }
+.terms { display: grid; gap: 6px; border: 0; padding: 0; margin: 0 0 20px; }
+.terms legend { padding: 0 0 8px; color: var(--steel); }
+.terms label { display: grid; grid-template-columns: 22px 1fr auto; gap: 12px; align-items: center; padding: 11px 14px; background: rgb(255 255 255 / .5); border-radius: 4px; cursor: pointer; }
+.terms label:has(:checked) { background: var(--cushion); box-shadow: inset 5px 0 0 var(--marker); }
+.terms input { accent-color: var(--ink); }
+.terms b { font-variant-numeric: tabular-nums; }
+.buy { display: inline-block; padding: 14px 22px; font-size: 18px; }
+.quiet { color: var(--steel); max-width: 34em; }
+
+#ladder { margin: 0; }
+#ladder svg { width: 100%; height: auto; display: block; overflow: visible; }
+#ladder text { font: 600 15px Archivo, sans-serif; fill: var(--ink); font-variant-numeric: tabular-nums; }
+#ladder .sub { font-weight: 400; fill: var(--steel); }
+#ladder .belt { fill: var(--belt); }
+#ladder .bag { transform-box: fill-box; transform-origin: 0 50%; animation: inflate .42s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes inflate { from { transform: scale(.15, .3); } }
+@media (prefers-reduced-motion: reduce) { #ladder .bag { animation: none; } }
+
+footer { color: var(--steel); font-size: 14px; padding-bottom: 40px; }
+footer p { max-width: 78ch; margin: 0 0 8px; }
+@media (max-width: 900px) {
+  main { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 32px; }
+  #ladder { max-width: 420px; }
+  header, main, footer { padding-left: 18px; padding-right: 18px; }
+  .sentence { font-size: 21px; }
+  #wallet { width: 100%; }
+  #wallet label { display: none; }
+  #wallet input { flex: 1; min-width: 0; }
+  #wallet button { white-space: nowrap; }
+}

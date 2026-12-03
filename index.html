@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airbag: liquidation cover for Solana perps</title>
+<meta name="description" content="Get paid if your leveraged position is about to be liquidated.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9.5" class="q1"/><path d="M10 10V.5A9.5 9.5 0 0 1 19.500 10ZM10 10v9.500A9.500 9.500 0 0 1 .5 10Z" class="q2"/></svg>Airbag</a>
+  <form id="wallet"><label for="address">Phoenix wallet</label><input id="address" autocomplete="off" spellcheck="false" placeholder="Paste an address" aria-label="Phoenix wallet address"><button>Load positions</button></form>
+</header>
+
+<main>
+  <section class="plan">
+    <h1>Get paid before you get liquidated</h1>
+    <form id="position" class="sentence">
+      I'm <select name="side" aria-label="Direction"><option>long</option><option>short</option></select>
+      <select name="symbol" aria-label="Asset"></select>
+      with <span class="money">$<input name="margin" type="number" min="10" step="10" value="1000" aria-label="Margin in dollars"></span>
+      at <input name="leverage" type="number" min="1.500" max="25" step="0.5" value="3" aria-label="Leverage">x.
+    </form>
+    <div id="loaded" hidden></div>
+    <div id="result" aria-live="polite"><p class="quiet">Loading live prices</p></div>
+  </section>
+  <figure id="ladder"></figure>
+</main>
+
+<footer>
+  <p>Airbag finds Jupiter prediction contracts that pay $1 as soon as a price is touched, and sizes them to your Phoenix position. It never holds your money. Contracts settle on Binance prices, so a payout can differ slightly from your liquidation. Costs are estimates and large orders move the price.</p>
+  <p>Prediction markets are restricted in some countries, including the United States, South Korea and Belgium. Check yours before buying.</p>
+</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

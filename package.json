@@ -1,0 +1,10 @@
+{
+  "name": "airbag",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "live": "node tools/live.mjs",
+    "start": "python3 -m http.server 8123 --bind 127.0.0.1"
+  }
+}
